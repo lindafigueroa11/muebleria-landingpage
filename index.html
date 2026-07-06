@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Muebleria Cerezal: catalogo digital de muebles modernos, fabricacion a medida y cotizacion rapida por WhatsApp en Madrid."
+    />
+    <title>Muebleria Cerezal | Muebles modernos en Madrid</title>
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="preconnect" href="https://unpkg.com" />
+    <link rel="icon" type="image/png" href="assets/cerezal-logo.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+    <script src="data.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header" data-header>
+      <a class="brand" href="#inicio" aria-label="Muebleria Cerezal inicio">
+        <span class="brand-logo-frame">
+          <img class="brand-logo" src="assets/cerezal-logo.png" alt="Cerezal Muebleria" />
+        </span>
+        <span class="brand-text">
+          <strong>Cerezal</strong>
+          <small>Muebleria en Madrid</small>
+        </span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="Abrir menu" data-menu-toggle>
+        <i data-lucide="menu"></i>
+      </button>
+
+      <nav class="main-nav" data-nav>
+        <a href="#catalogo">Catalogo</a>
+        <a href="#ambientes">Ambientes</a>
+        <a href="#medida">A medida</a>
+        <a href="#cotizar">Cotizar</a>
+        <a href="admin.html">Panel demo</a>
+      </nav>
+    </header>
+
+    <main id="inicio">
+      <section class="hero">
+        <div class="hero-media" aria-hidden="true">
+          <img
+            src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1800&q=84"
+            alt=""
+          />
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+        <p class="eyebrow">Catalogo digital para hogares con estilo</p>
+          <h1>Muebles modernos para transformar tu hogar</h1>
+          <p class="hero-copy">
+            Salas, recamaras, comedores y muebles a medida con entrega en Madrid y alrededores.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#catalogo">
+              <i data-lucide="layout-grid"></i>
+              Ver catalogo
+            </a>
+            <a class="btn btn-secondary" data-whatsapp-general href="#" target="_blank" rel="noreferrer">
+              <i data-lucide="message-circle"></i>
+              Cotizar por WhatsApp
+            </a>
+          </div>
+        </div>
+        <div class="hero-strip" aria-label="Datos de servicio">
+          <span>Entrega local</span>
+          <span>Muebles sobre pedido</span>
+          <span>Cotizacion rapida</span>
+        </div>
+      </section>
+
+      <section class="section section-tight" id="categorias" aria-labelledby="categorias-title">
+        <div class="section-heading">
+          <p class="eyebrow">Compra por categoria</p>
+          <h2 id="categorias-title">Encuentra el mueble ideal para cada espacio.</h2>
+          <p>
+            Fotos amplias, categorias claras y acceso directo para pedir informacion sin navegar de mas.
+          </p>
+        </div>
+        <div class="category-grid" data-categories></div>
+      </section>
+
+      <section class="section catalog-section" id="catalogo" aria-labelledby="catalogo-title">
+        <div class="section-heading section-heading-row">
+          <div>
+            <p class="eyebrow">Catalogo online</p>
+            <h2 id="catalogo-title">Los favoritos de nuestros clientes.</h2>
+          </div>
+          <a class="text-link" href="#cotizar">Cotiza con tus medidas</a>
+        </div>
+
+        <div class="filter-panel" aria-label="Filtros de catalogo">
+          <div class="filter-chips" data-filter-chips>
+            <button class="chip is-active" type="button" data-filter="Todos">Todos</button>
+          </div>
+          <label>
+            Precio
+            <select data-price-filter>
+              <option value="todos">Todos</option>
+              <option value="menos-500">Menos de 500 EUR</option>
+              <option value="500-1000">500 a 1,000 EUR</option>
+              <option value="mas-1000">Mas de 1,000 EUR</option>
+            </select>
+          </label>
+          <label>
+            Color
+            <select data-color-filter>
+              <option value="todos">Todos</option>
+              <option value="gris">Gris</option>
+              <option value="arena">Arena</option>
+              <option value="nogal">Nogal</option>
+              <option value="negro">Negro</option>
+              <option value="olivo">Verde olivo</option>
+            </select>
+          </label>
+          <label>
+            Disponibilidad
+            <select data-availability-filter>
+              <option value="todos">Todas</option>
+              <option value="stock">En stock</option>
+              <option value="pedido">Sobre pedido</option>
+              <option value="medida">A medida</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="product-grid" data-products></div>
+        <p class="empty-state" data-empty hidden>No encontramos productos con esos filtros.</p>
+      </section>
+
+      <section class="section ambience-section" id="ambientes" aria-labelledby="ambientes-title">
+        <div class="section-heading">
+          <p class="eyebrow">Compra por ambiente</p>
+          <h2 id="ambientes-title">Ideas completas para imaginar tu casa.</h2>
+        </div>
+        <div class="ambience-grid">
+          <article class="ambience-card large">
+            <img
+              src="https://images.unsplash.com/photo-1616046229478-9901c5536a45?auto=format&fit=crop&w=1200&q=82"
+              alt="Sala minimalista con sofa claro y mesa de centro"
+            />
+            <div>
+              <h3>Sala minimalista</h3>
+              <p>Sofa Lira, Mesa Olivo y estante Bruma.</p>
+            </div>
+          </article>
+          <article class="ambience-card">
+            <img
+              src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1000&q=82"
+              alt="Recamara calida con cama tapizada"
+            />
+            <div>
+              <h3>Recamara calida</h3>
+              <p>Cama Alba con buros en nogal.</p>
+            </div>
+          </article>
+          <article class="ambience-card">
+            <img
+              src="https://images.unsplash.com/photo-1540932239986-30128078f3c5?auto=format&fit=crop&w=1000&q=82"
+              alt="Comedor familiar con madera natural"
+            />
+            <div>
+              <h3>Comedor familiar</h3>
+              <p>Comedor Niza y sillas Vera.</p>
+            </div>
+          </article>
+          <article class="ambience-card">
+            <img
+              src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=82"
+              alt="Oficina en casa con escritorio moderno"
+            />
+            <div>
+              <h3>Oficina en casa</h3>
+              <p>Escritorio Rio con almacenaje integrado.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section benefits-band" aria-labelledby="benefits-title">
+        <div class="section-heading">
+          <p class="eyebrow">Confianza local</p>
+          <h2 id="benefits-title">Te ayudamos a elegir el mueble ideal para tu espacio.</h2>
+          <p>
+            Envianos una foto de tu sala, recamara o comedor y te recomendamos opciones segun tu estilo, medidas y presupuesto.
+          </p>
+        </div>
+        <div class="benefit-grid">
+          <article>
+            <i data-lucide="truck"></i>
+            <h3>Entrega local</h3>
+            <p>Coordinamos entrega en Madrid y zonas cercanas.</p>
+          </article>
+          <article>
+            <i data-lucide="ruler"></i>
+            <h3>Muebles sobre pedido</h3>
+            <p>Ajustamos medidas, acabados y configuraciones.</p>
+          </article>
+          <article>
+            <i data-lucide="shield-check"></i>
+            <h3>Materiales resistentes</h3>
+            <p>Tapices, maderas y herrajes pensados para uso diario.</p>
+          </article>
+          <article>
+            <i data-lucide="messages-square"></i>
+            <h3>Asesoria personalizada</h3>
+            <p>Recibe alternativas reales antes de decidir.</p>
+          </article>
+          <article>
+            <i data-lucide="palette"></i>
+            <h3>Color y medida</h3>
+            <p>Elige tonos, telas y dimensiones segun tu hogar.</p>
+          </article>
+          <article>
+            <i data-lucide="timer"></i>
+            <h3>Cotizacion rapida</h3>
+            <p>WhatsApp por producto con mensaje listo para enviar.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section split-section" id="medida" aria-labelledby="medida-title">
+        <div class="split-copy">
+          <p class="eyebrow">Muebles a medida</p>
+          <h2 id="medida-title">Necesitas un mueble con medidas especiales?</h2>
+          <p>
+            Fabricamos closets, escritorios, repisas, muebles para TV y soluciones de almacenaje segun tu espacio.
+          </p>
+          <ul class="check-list">
+            <li>Levantamiento de medidas aproximadas</li>
+            <li>Opciones de color, material y distribucion</li>
+            <li>Cotizacion por WhatsApp con foto de referencia</li>
+          </ul>
+          <a class="btn btn-primary" href="#cotizar">
+            <i data-lucide="send"></i>
+            Solicitar cotizacion a medida
+          </a>
+        </div>
+        <div class="before-after" aria-label="Antes y despues">
+          <figure>
+            <img
+              src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=900&q=82"
+              alt="Espacio de sala antes de decorar"
+            />
+            <figcaption>Antes</figcaption>
+          </figure>
+          <figure>
+            <img
+              src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=82"
+              alt="Sala amueblada despues de decoracion"
+            />
+            <figcaption>Despues</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section promo-section" aria-labelledby="promos-title">
+        <div class="promo-copy">
+          <p class="eyebrow">Promociones y paquetes</p>
+          <h2 id="promos-title">Combos pensados para renovar mas de un espacio.</h2>
+        </div>
+        <div class="promo-grid">
+          <article>
+            <span>Paquete sala completa</span>
+            <h3>Sofa + mesa de centro + mueble TV</h3>
+            <p>Desde 1,490 EUR con opciones de tela y madera.</p>
+          </article>
+          <article>
+            <span>Paquete recamara</span>
+            <h3>Base + cabecera + buros</h3>
+            <p>Acabados nogal, lino o grafito para crear un conjunto limpio.</p>
+          </article>
+          <article>
+            <span>Entrega destacada</span>
+            <h3>Envio bonificado en compras seleccionadas</h3>
+            <p>Consulta zonas participantes y tiempos disponibles.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section gallery-section" aria-labelledby="galeria-title">
+        <div class="section-heading">
+          <p class="eyebrow">Inspiracion</p>
+          <h2 id="galeria-title">Galeria para imaginar como se vera en casa.</h2>
+        </div>
+        <div class="gallery-grid">
+          <img
+            src="https://images.unsplash.com/photo-1484101403633-562f891dc89a?auto=format&fit=crop&w=900&q=82"
+            alt="Sala con sofa claro y cuadros decorativos"
+          />
+          <img
+            src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&q=82"
+            alt="Comedor moderno con lampara suspendida"
+          />
+          <img
+            src="https://images.unsplash.com/photo-1600210491369-e753d80a41f3?auto=format&fit=crop&w=900&q=82"
+            alt="Sala con muebles claros y mesa de centro"
+          />
+          <img
+            src="https://images.unsplash.com/photo-1560185007-c5ca9d2c014d?auto=format&fit=crop&w=900&q=82"
+            alt="Recamara con cama y textiles claros"
+          />
+          <img
+            src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=900&q=82"
+            alt="Interior elegante con madera y sofa"
+          />
+          <img
+            src="https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=900&q=82"
+            alt="Sala moderna con acabados calidos"
+          />
+        </div>
+      </section>
+
+      <section class="section testimonials-section" aria-labelledby="opiniones-title">
+        <div class="section-heading section-heading-row">
+          <div>
+            <p class="eyebrow">Opiniones</p>
+            <h2 id="opiniones-title">Clientes que ya renovaron su espacio.</h2>
+          </div>
+          <a class="text-link" href="#ubicacion">Ver ubicacion</a>
+        </div>
+        <div class="testimonial-grid">
+          <blockquote>
+            <p>Me entregaron mi comedor en tiempo y quedo justo como lo pedi.</p>
+            <cite>Cliente en Madrid Centro</cite>
+          </blockquote>
+          <blockquote>
+            <p>Les envie medidas por WhatsApp y me propusieron un closet perfecto para mi habitacion.</p>
+            <cite>Cliente en Chamberi</cite>
+          </blockquote>
+          <blockquote>
+            <p>La sala se ve elegante y la tela se siente resistente. Muy buena asesoria.</p>
+            <cite>Cliente en Retiro</cite>
+          </blockquote>
+        </div>
+      </section>
+
+      <section class="section quote-section" id="cotizar" aria-labelledby="cotizar-title">
+        <div class="quote-panel">
+          <div>
+            <p class="eyebrow">Cotizador rapido</p>
+            <h2 id="cotizar-title">Viste un mueble que te gusto?</h2>
+            <p>
+              Cotiza por WhatsApp y recibe opciones segun tus medidas, color y presupuesto.
+            </p>
+          </div>
+          <form class="quote-form" data-quote-form>
+            <label>
+              Nombre
+              <input name="nombre" type="text" placeholder="Tu nombre" />
+            </label>
+            <label>
+              Producto de interes
+              <select name="producto" data-product-select>
+                <option value="">Selecciona una opcion</option>
+              </select>
+            </label>
+            <label>
+              Medidas aproximadas
+              <input name="medidas" type="text" placeholder="Ej. 2.10 m x 90 cm" />
+            </label>
+            <label>
+              Presupuesto
+              <select name="presupuesto">
+                <option value="">Selecciona rango</option>
+                <option>Menos de 500 EUR</option>
+                <option>500 a 1,000 EUR</option>
+                <option>1,000 a 2,000 EUR</option>
+                <option>Mas de 2,000 EUR</option>
+              </select>
+            </label>
+            <label class="full">
+              Detalles
+              <textarea name="detalles" rows="4" placeholder="Color, estilo, foto de referencia o zona de entrega"></textarea>
+            </label>
+            <button class="btn btn-primary full" type="submit">
+              <i data-lucide="message-circle"></i>
+              Cotizar ahora por WhatsApp
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <section class="section faq-location" id="ubicacion" aria-labelledby="faq-title">
+        <div class="faq-block">
+          <p class="eyebrow">Preguntas frecuentes</p>
+          <h2 id="faq-title">Antes de cotizar.</h2>
+          <details open>
+            <summary>Hacen entregas a domicilio?</summary>
+            <p>Si, coordinamos entrega en Madrid y zonas cercanas. El costo depende de la direccion y el volumen.</p>
+          </details>
+          <details>
+            <summary>Fabrican a medida?</summary>
+            <p>Si. Podemos ajustar medidas, color, materiales y distribucion interior segun el proyecto.</p>
+          </details>
+          <details>
+            <summary>Puedo elegir color o tela?</summary>
+            <p>Si. La mayoria de piezas sobre pedido permiten elegir tonos, telas y acabados.</p>
+          </details>
+          <details>
+            <summary>Manejan anticipo y garantia?</summary>
+            <p>Los muebles sobre pedido se trabajan con anticipo. La garantia depende del tipo de pieza y material.</p>
+          </details>
+        </div>
+        <div class="location-card">
+          <p class="eyebrow">Ubicacion y horario</p>
+          <h2>Muebleria Cerezal Madrid</h2>
+          <p>Calle de Alcala 128, Madrid</p>
+          <p>Lunes a sabado: 10:00 a 19:00</p>
+          <p>Zona de entrega: Madrid y alrededores</p>
+          <iframe
+            title="Mapa de Muebleria Cerezal"
+            loading="lazy"
+            src="https://www.google.com/maps?q=Calle%20de%20Alcala%20128%20Madrid&output=embed"
+          ></iframe>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <img class="footer-logo" src="assets/cerezal-logo.png" alt="Cerezal Muebleria" />
+        <div>
+          <strong>Muebleria Cerezal</strong>
+          <p>Catalogo digital para ver, enamorarte y cotizar sin friccion.</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#catalogo">Catalogo</a>
+        <a href="#cotizar">Cotizacion</a>
+        <a href="admin.html">Panel demo</a>
+      </div>
+    </footer>
+
+    <a class="floating-whatsapp" data-whatsapp-general href="#" target="_blank" rel="noreferrer" aria-label="Cotizar por WhatsApp">
+      <i data-lucide="message-circle"></i>
+      <span>Cotizar</span>
+    </a>
+
+    <dialog class="product-modal" data-product-modal>
+      <button class="modal-close" type="button" data-modal-close aria-label="Cerrar ficha">
+        <i data-lucide="x"></i>
+      </button>
+      <div data-modal-content></div>
+    </dialog>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FurnitureStore",
+        "name": "Muebleria Cerezal",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Calle de Alcala 128",
+          "addressLocality": "Madrid",
+          "addressCountry": "ES"
+        },
+        "telephone": "+34 600 123 456",
+        "openingHours": "Mo-Sa 10:00-19:00"
+      }
+    </script>
+  </body>
+</html>

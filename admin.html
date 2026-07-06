@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panel demo | Muebleria Cerezal</title>
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="preconnect" href="https://unpkg.com" />
+    <link rel="icon" type="image/png" href="assets/cerezal-logo.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+    <script src="data.js" defer></script>
+    <script src="admin.js" defer></script>
+  </head>
+  <body>
+    <main class="admin-page">
+      <header class="admin-header">
+        <div class="admin-heading-lockup">
+          <img class="admin-logo" src="assets/cerezal-logo.png" alt="Cerezal Muebleria" />
+          <div>
+            <p class="eyebrow">Panel administrativo demo</p>
+            <h1>Catalogo administrable</h1>
+            <p class="admin-note">
+              Agrega, edita o elimina productos para mostrar como podria funcionar el sistema de una muebleria.
+            </p>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-ghost" href="index.html">
+            <i data-lucide="arrow-left"></i>
+            Ver sitio
+          </a>
+          <button class="btn btn-primary" type="button" data-reset-products>
+            <i data-lucide="refresh-cw"></i>
+            Restaurar demo
+          </button>
+        </div>
+      </header>
+
+      <section class="admin-layout">
+        <article class="admin-card">
+          <form class="admin-form" data-admin-form>
+            <input type="hidden" name="id" />
+            <label>
+              Nombre del producto
+              <input name="name" type="text" required placeholder="Ej. Sofa Lira 3 plazas" />
+            </label>
+            <label>
+              Categoria
+              <select name="category" required data-admin-category></select>
+            </label>
+            <label>
+              Precio base
+              <input name="price" type="number" required min="0" step="1" placeholder="849" />
+            </label>
+            <label>
+              Etiqueta de precio
+              <input name="priceLabel" type="text" required placeholder="Desde 849 EUR" />
+            </label>
+            <label>
+              Descripcion corta
+              <input name="short" type="text" required placeholder="Tela gris premium" />
+            </label>
+            <label>
+              Medidas
+              <input name="measurements" type="text" required placeholder="2.10 m x 90 cm" />
+            </label>
+            <label>
+              Colores
+              <input name="colors" type="text" required placeholder="Gris, Arena, Nogal" />
+            </label>
+            <label>
+              Material
+              <input name="material" type="text" required placeholder="Madera y tela premium" />
+            </label>
+            <label>
+              Disponibilidad
+              <input name="availability" type="text" required placeholder="En stock / Sobre pedido" />
+            </label>
+            <label>
+              Tiempo de entrega
+              <input name="delivery" type="text" required placeholder="7 a 12 dias habiles" />
+            </label>
+            <label>
+              Insignia
+              <input name="badge" type="text" required placeholder="Favorito" />
+            </label>
+            <label>
+              URL de imagen
+              <input name="image" type="url" required placeholder="https://..." />
+            </label>
+            <label>
+              Descripcion completa
+              <textarea name="description" rows="4" required></textarea>
+            </label>
+            <button class="btn btn-primary" type="submit">
+              <i data-lucide="save"></i>
+              Guardar producto
+            </button>
+          </form>
+        </article>
+
+        <article class="admin-card admin-list">
+          <div class="admin-toolbar">
+            <div>
+              <h2>Productos</h2>
+              <p class="admin-note" data-admin-count></p>
+            </div>
+            <a class="btn btn-ghost" href="index.html#catalogo">
+              <i data-lucide="external-link"></i>
+              Ver catalogo
+            </a>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Foto</th>
+                  <th>Producto</th>
+                  <th>Categoria</th>
+                  <th>Precio</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody data-admin-products></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>
